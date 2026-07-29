@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FinTrack Pro</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    
+    <div id="app-shell">
+
+      
+        <aside id="sidebar">
+            <div class="brand">
+                <h2>FinTrack Pro</h2>
+                <p>Enterprise Finance</p>
+            </div>
+            <nav>
+                <a href="#" class="nav-link active" data-view="dashboard">📊 Dashboard</a>
+                <a href="#" class="nav-link" data-view="settings">⚙️ Settings</a>
+            </nav>
+        </aside>
+
+  
+        <div id="main-area">
+
+
+            <header id="topbar">
+                <span id="username-display">Guest</span>
+                <button id="logout-btn">Logout</button>
+            </header>
+
+            
+            <main id="dashboard">
+                <div class="dashboard-heading">
+                    <h1>Financial Overview</h1>
+                    <p>Real-time tracking application</p>
+                </div>
+
+                
+                <section id="summary">
+                    <div class="card">
+                        <h3>Balance</h3>
+                        <p id="balance">₹0</p>
+                    </div>
+                    <div class="card">
+                        <h3>Income</h3>
+                        <p id="total-income">₹0</p>
+                    </div>
+                    <div class="card">
+                        <h3>Expense</h3>
+                        <p id="total-expense">₹0</p>
+                    </div>
+                    <div class="card">
+                        <h3>Total Transactions</h3>
+                        <p id="total-transactions">0</p>
+                    </div>
+                </section>
+
+                <div class="dashboard-grid">
+                    
+                    <section id="chart-container">
+                        <h3>Cash Flow</h3>
+                        <canvas id="cash-flow-chart"></canvas>
+                    </section>
+
+                    
+                    <section id="settings-panel">
+                        <h3>Preferences</h3>
+                        
+                        <button id="dark-mode-toggle">🌙 Toggle Dark Mode</button>
+                        <button id="reset-data">Reset All Data</button>
+                    </section>
+                </div>
+
+                
+                <section id="transaction-list-container">
+                    <div class="list-header">
+                        <h3>All Transactions</h3>
+                        <input type="text" id="txn-search" placeholder="Search transactions...">
+                        <select id="txn-type-filter">
+                            <option value="all">All Types</option>
+                            <option value="income">Income</option>
+                            <option value="expense">Expense</option>
+                        </select>
+                    </div>
+
+                    <table id="transaction-table">
+                        <thead>
+                            <tr>
+                                <th>Date</th>
+                                <th>Description</th>
+                                <th>Category</th>
+                                <th>Amount</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="transaction-table-body">
+                            <!-- JS will fill this table -->
+                        </tbody>
+                    </table>
+                </section>
+
+                <button id="add-transaction-btn">+ Add Transaction</button>
+            </main>
+
+        </div>
+    </div>
+    <div id="modal-overlay" class="hidden">
+  <div id="modal-box">
+    <h3>Add Transaction</h3>
+    <form id="txn-form">
+      <input type="text" id="txn-desc" placeholder="Description" required>
+      <input type="number" id="txn-amount" placeholder="Amount" required>
+      <select id="txn-type">
+        <option value="income">Income</option>
+        <option value="expense">Expense</option>
+      </select>
+      <input type="text" id="txn-category" placeholder="Category">
+      <input type="date" id="txn-date" required>
+      <div class="modal-actions">
+        <button type="button" id="modal-cancel">Cancel</button>
+        <button type="submit">Add Transaction</button>
+      </div>
+    </form>
+  </div>
+</div>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script> 
+    <script src="script.js"></script>
+</body>
+</html>
